@@ -1,6 +1,6 @@
 (function(){'use strict';
 const E=QCEngine,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const IC={flip:'M4 8h13l-3-3M20 16H7l3 3',undo:'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',flag:'M5 21V4M5 4h11l-2 4 2 4H5',eq:'M5 9h14M5 15h14',play:'M7 4l13 8-13 8z',x:'M6 6l12 12M18 6 6 18',plus:'M12 5v14M5 12h14',menu:'M4 7h16M4 12h16M4 17h16',home:'M4 11 12 4l8 7v9H4zM10 20v-6h4v6',book:'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',swords:'M5 5l10 10M19 5 9 15M12 18l3 3M6 12l3 3M4 4h3M20 4h-3',puzzle:'M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4H6v-4h2a2 2 0 1 0 0-4H6V6h4z',lock:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',target:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',history:'M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2',sliders:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 0 0 0-6M17 14a6 6 0 0 1 4 6',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',first:'M6 5v14M18 5l-8 7 8 7',last:'M18 5v14M6 5l8 7-8 7',dl:'M12 4v11M7 11l5 5 5-5M5 20h14',trash:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13'};
+const IC={flip:'M4 8h13l-3-3M20 16H7l3 3',undo:'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',flag:'M5 21V4M5 4h11l-2 4 2 4H5',eq:'M5 9h14M5 15h14',play:'M7 4l13 8-13 8z',x:'M6 6l12 12M18 6 6 18',plus:'M12 5v14M5 12h14',menu:'M4 7h16M4 12h16M4 17h16',home:'M4 11 12 4l8 7v9H4zM10 20v-6h4v6',book:'M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z',swords:'M5 5l10 10M19 5 9 15M12 18l3 3M6 12l3 3M4 4h3M20 4h-3',puzzle:'M10 4a2 2 0 1 1 4 0v2h4v4h-2a2 2 0 1 0 0 4h2v4H6v-4h2a2 2 0 1 0 0-4H6V6h4z',lock:'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3',target:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',history:'M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2',sliders:'M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4',users:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20a6 6 0 0 1 12 0M16 11a3 3 0 0 0 0-6M17 14a6 6 0 0 1 4 6',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',first:'M6 5v14M18 5l-8 7 8 7',last:'M18 5v14M6 5l8 7-8 7',dl:'M12 4v11M7 11l5 5 5-5M5 20h14',trash:'M5 7h14M9 7V4h6v3M7 7l1 13h8l1-13',star:'M12 3.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17.4l-5.4 3 1-6.1-4.4-4.3 6.1-.9z',check:'M5 12.5l4.5 4.5L19 7'};
 const ic=n=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${IC[n]}"/></svg>`;
 $$('[data-ic]').forEach(b=>b.insertAdjacentHTML('afterbegin',ic(b.dataset.ic)));
 const TH=[['セージ','#e9ede4','#8c9f88','#6d826b'],['グラファイト','#e8e8e8','#9a9a9e','#55575c'],['サンド','#efe4d3','#b79a7a','#8c6d46'],['ダスク','#e3e7f1','#8a9ab2','#5f7090']];
@@ -8,7 +8,8 @@ const eloTxtF=()=>S.meas?String(S.elo):'?';
 let tmpElo=0;
 let S={elo:800,th:2,snd:1,vol:.5,meas:0};try{Object.assign(S,JSON.parse(localStorage.getItem('qc1')||'{}'))}catch(e){}if(!S.meas&&S.elo===540)S.elo=800;if(S.man){S.meas=0;S.man=0;S.elo=800;}
 const baseElo=()=>S.meas?S.elo:(tmpElo||800);
-const save=()=>{try{localStorage.setItem('qc1',JSON.stringify(S))}catch(e){}};
+var ACC=null;
+const save=()=>{S.ts=Date.now();try{localStorage.setItem('qc1',JSON.stringify(S))}catch(e){}syncSoon();};
 function theme(){const t=TH[S.th];const r=document.documentElement.style;r.setProperty('--li',t[1]);r.setProperty('--da',t[2]);r.setProperty('--ac',t[3]);}
 /* sound */
 let ac;const files={};
@@ -57,9 +58,9 @@ function render(last,rev){
   const at=live?g.sans.length:g.view;$('#mv').innerHTML=g.sans.map((x,i)=>{const t=`<span data-p="${i+1}" class="${at===i+1?'on':''}">${x}</span>`;return i%2?t:`<i>${i/2+1}.</i>${t}`;}).join('');if(live)$('#mv').scrollTop=1e5;
   $('#draw').hidden=(g.mode!=='local'&&g.mode!=='online')||!!g.over;$('#res').hidden=!!g.over;$('#undo').disabled=g.pend?false:(g.busy||g.sans.length<(g.mode==='ai'?(g.hc==='w'?2:3):1)&&true);
   if(g.mode==='ai'&&!g.over&&g.sans.length===0)$('#undo').disabled=true;
-  $('#ckn').hidden=!(g.chk&&g.over);if(g.chk)$('#undo').disabled=true;$('#ana').hidden=$('#pgn').hidden=!(g.over&&g.sans.length);$('#coach').hidden=!g.train;if(g.train&&g.va&&g.va.ply===g.sans.length&&live)addBadge();drawAlert();clkUI();
+  $('#ckn').hidden=!(g.chk&&g.over);if(g.chk)$('#undo').disabled=true;$('#ana').hidden=$('#pgn').hidden=!(g.over&&g.sans.length);$('#coach').hidden=!g.train;$('#chint').hidden=!(g.train&&!g.over&&!g.busy&&!g.pend&&g.view==null&&cur().t===g.hc);if(g.train&&g.va&&g.va.ply===g.sans.length&&live)addBadge();drawAlert();clkUI();backUI();
 }
-function doMove(m,na,remote){const s=cur();if(g.mode==='ai'&&s.t===g.hc){g.va=null;g.pend=null;$('#ccont').hidden=true;}clearAlert();g.view=null;clkMove(s.t);const cap=s.b[m.to]!=='.'||m.fl==='ep',san=E.san(s,m),ns=E.make(s,m);g.st.push(ns);g.sans.push(san);g.mvs.push(m);g.last=m;g.sel=-1;
+function doMove(m,na,remote){const s=cur();if(g.mode==='ai'&&s.t===g.hc){g.va=null;g.pend=null;$('#ccont').hidden=true;}clearAlert();g.hint=null;g.view=null;clkMove(s.t);const cap=s.b[m.to]!=='.'||m.fl==='ep',san=E.san(s,m),ns=E.make(s,m);g.st.push(ns);g.sans.push(san);g.mvs.push(m);g.last=m;g.sel=-1;
   const n=rep();let r=E.status(ns);if(!r&&n>=3)r='repetition';const ck=E.inCheck(ns);
   if(r)finish(r);render(na?null:m);play(r?'end':ck?'check':cap?'capture':'move');
   if(g.mode==='online'&&!remote)netPush(m);
@@ -92,8 +93,9 @@ function ask(msg,cb){$('#cft').textContent=msg;const o=$('#cfo');o.className='dg
 $$('dialog .x').forEach(b=>b.onclick=()=>b.closest('dialog').close());
 $('#flip').onclick=()=>{g.flip=!g.flip;render();};
 $('#undo').onclick=()=>{if(g.busy||!g.sans.length)return;if(g.mode==='online'){netOffer('undo');return;}let n=1;if(g.mode==='ai'&&cur().t===g.hc)n=2;if(g.mode==='ai'&&g.over)n=cur().t===g.hc?2:1;
-  const va=g.va;for(let i=0;i<n&&g.sans.length;i++){const k=key(cur());g.reps[k]--;g.st.pop();g.sans.pop();g.mvs.pop();if(g.clkH&&g.clkH.length)g.clk=g.clkH.pop();}g.ts=Date.now();g.over='';g.last=g.mvs[g.mvs.length-1]||null;g.sel=-1;g.view=null;g.va=null;g.pend=null;resetCoachUI();if(va&&va.best&&E.toFEN(cur())===E.toFEN(va.s0))g.alert={best:va.best};render();if(g.mode==='ai'&&cur().t!==g.hc)aiMove();};
-$('#res').onclick=()=>ask('投了しますか?',()=>{const s=cur(),loser=(g.mode==='ai'||g.mode==='online')?g.hc:s.t;g.res=loser==='w'?'0-1':'1-0';g.over=`投了:${loser==='w'?'黒':'白'}の勝ちです`;recordCurrent();play('end');render();if(g.mode==='online')netEnd(g.res,g.over);});
+  const va=g.va;for(let i=0;i<n&&g.sans.length;i++){const k=key(cur());g.reps[k]--;g.st.pop();g.sans.pop();g.mvs.pop();if(g.clkH&&g.clkH.length)g.clk=g.clkH.pop();}g.ts=Date.now();g.over='';g.last=g.mvs[g.mvs.length-1]||null;g.sel=-1;g.view=null;g.va=null;g.pend=null;resetCoachUI();g.hint=(va&&va.best&&E.toFEN(cur())===E.toFEN(va.s0))?{fen:E.toFEN(cur()),best:va.best,lv:0}:null;render();if(g.mode==='ai'&&cur().t!==g.hc)aiMove();};
+function resignNow(){const s=cur(),loser=(g.mode==='ai'||g.mode==='online')?g.hc:s.t;g.res=loser==='w'?'0-1':'1-0';g.over=`投了:${loser==='w'?'黒':'白'}の勝ちです`;recordCurrent();play('end');render();if(g.mode==='online')netEnd(g.res,g.over);}
+$('#res').onclick=()=>ask('投了しますか?',resignNow);
 $('#draw').onclick=()=>g.mode==='online'?netOffer('draw'):ask('引き分けを提案し、合意しますか?(一台対局のため、相手の承諾をこの場で確認してください)',()=>{finish('agreed');play('end');render();});
 $('#new').onclick=()=>{if(g.mode==='online'){show('priv');openOnlineTab();return;}const m=g.mode==='ai'?'ai':'priv',go=()=>{recordCurrent();g=null;show(m);};if(!g.over)ask('いまの対局を終えて、設定画面に戻りますか?',go);else go();};
 /* panels */
@@ -101,17 +103,17 @@ const TT={chk:'棋力チェック',home:'ホーム',train:'トレーニング',a
 const SOON={map:'テクニックを一つずつ、盤面で学べるマップを用意します。'};
 function show(id){const pid=SOON[id]?'soon':id;$$('.pnl').forEach(p=>p.hidden=p.id!=='p-'+pid);const nav=id==='game'?(g.mode==='ai'?'ai':'priv'):id==='rev'?'rec':(id==='pz'||id==='sr')?'tact':id;if(ss&&!ss.end&&id!=='pz'){clearInterval(ss.tm);ss.end=true;}
  $$('.nv').forEach(b=>b.classList.toggle('on',b.dataset.tab===nav));$('#crumb').textContent=TT[nav];if(SOON[id]){$('#sn').textContent=TT[id];$('#sd').textContent=SOON[id];}
- if(id==='rec')listUI();if(id==='tact')tactUI();if(id==='train')tlUI();if(id==='chk')chkUI();if(id==='set')$('#ckcur').textContent='現在: '+eloTxtF()+' Elo'+(S.meas?(S.man?'(手入力)':'(測定済み)'):'(未測定)')+'。測定しても、学習状況・棋譜は消えません。';if(id==='ai'){$('#elo').value=S.meas?S.elo:(tmpElo||'');$('#elo').disabled=!!S.meas;lvUI();}$('#back').hidden=!g||id==='game'||id==='rev';$('.side').classList.remove('open');scrollTo(0,0);}
+ if(id==='rec')listUI();if(id==='tact')tactUI();if(id==='train')tlUI();if(id==='chk')chkUI();if(id==='set')$('#ckcur').textContent='現在: '+eloTxtF()+' Elo'+(S.meas?(S.man?'(手入力)':'(測定済み)'):'(未測定)')+'。測定しても、学習状況・棋譜は消えません。';if(id==='ai'){$('#elo').value=S.meas?S.elo:(tmpElo||'');$('#elo').disabled=!!S.meas;lvUI();}backUI(id);$('.side').classList.remove('open');scrollTo(0,0);}
 $$('.nv').forEach(b=>b.onclick=()=>show(b.dataset.tab));$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));$('#back').onclick=()=>show('game');$('#mb').onclick=e=>{e.stopPropagation();$('.side').classList.toggle('open');};document.addEventListener('click',e=>{if(!e.target.closest('.side'))$('.side').classList.remove('open');});
-$$('.pt').forEach(b=>b.onclick=()=>{$$('.pt').forEach(x=>x.classList.toggle('on',x===b));$('#pt-local').hidden=b.dataset.pt!=='local';$('#pt-online').hidden=b.dataset.pt!=='online';onlineUI();});
+$$('.pt').forEach(b=>b.onclick=()=>{$$('.pt').forEach(x=>x.classList.toggle('on',x===b));$('#pt-local').hidden=b.dataset.pt!=='local';$('#pt-online').hidden=b.dataset.pt!=='online';onlineUI();if(b.dataset.pt==='online')reList();});
 const LV=[['Sweet','ゆったり',-70],['Easy','やさしく',-30],['Normal','いつもどおり',0],['Hard','少し挑戦',30],['Bitter','しっかり挑戦',70],['Custom','自分で決める',null]];
 let lv=2;
 function lvUI(){$('#lv').innerHTML=LV.map((l,i)=>`<button class="${i===lv?'on':''}" data-l="${i}" title="${l[2]===null?'相手のEloを自分で決めます':'相手の目標Eloが、あなたより '+(l[2]>0?'+':'')+l[2]+' です'}"><b>${l[0]}</b><small>${l[1]}</small><small>${l[2]===null?'自由に設定':(l[2]>0?'+':'')+l[2]+' Elo'}</small></button>`).join('');
   $('#cu').hidden=lv!==5;const t=lv===5?+$('#celo').value:baseElo()+LV[lv][2];$('#elom').textContent=S.meas?'棋力チェックの結果です(変更できません)':(tmpElo?'手入力の値です(保存されません)':'未測定(?)です。AI相手の強さは、仮に800を基準にしています。');$('#lvd').textContent='相手の目標:'+Math.max(100,t)+' Elo'+(S.meas?'':(tmpElo?'(手入力の値から計算)':'(あなたが未測定のため、仮の基準 800 から計算)'));}
 $('#lv').onclick=e=>{const b=e.target.closest('button');if(!b)return;lv=+b.dataset.l;lvUI();};$('#celo').oninput=lvUI;
 $('#elo').value=S.meas?S.elo:(tmpElo||'');$('#elo').disabled=!!S.meas;$('#elo').placeholder='?';$('#elo').oninput=()=>{if(S.meas)return;const v=$('#elo').value;tmpElo=v===''?0:Math.min(3000,Math.max(100,+v||800));lvUI();};
-$('#go').onclick=()=>{const hc=$('#col').value==='r'?(Math.random()<.5?'w':'b'):$('#col').value;const t=lv===5?+$('#celo').value:baseElo()+LV[lv][2];newGame('ai',hc,Math.min(3000,Math.max(100,t||600)),tcOf(1));};
-$('#golocal').onclick=()=>newGame('local',null,0,tcOf(3));
+$('#go').onclick=function go1(){if(guard(go1))return;const hc=$('#col').value==='r'?(Math.random()<.5?'w':'b'):$('#col').value;const t=lv===5?+$('#celo').value:baseElo()+LV[lv][2];newGame('ai',hc,Math.min(3000,Math.max(100,t||600)),tcOf(1));};
+$('#golocal').onclick=function gl1(){if(guard(gl1))return;newGame('local',null,0,tcOf(3));};
 $('#th').innerHTML=TH.map((t,i)=>`<button data-t="${i}"><span style="display:inline-block;width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,${t[1]} 50%,${t[2]} 50%)"></span>${t[0]}</button>`).join('');
 function thUI(){$$('#th button').forEach(b=>b.classList.toggle('on',+b.dataset.t===S.th));theme();}
 $('#th').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.th=+b.dataset.t;save();thUI();if(g)render();};
@@ -120,11 +122,22 @@ $('#vol').onchange=()=>play('move');
 /* records & review */
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const GK='qcg1';let GS=[];try{GS=JSON.parse(localStorage.getItem(GK)||'[]')}catch(e){}
-const saveG=()=>{try{localStorage.setItem(GK,JSON.stringify(GS.slice(0,60)))}catch(e){}};
+const saveG=()=>{try{localStorage.setItem(GK,JSON.stringify(GS.slice(0,60)))}catch(e){}syncSoon();};
 function recordCurrent(){if(g&&g.chk&&g.over&&g.res&&g.res!=='*'&&!g.chkDone){g.chkDone=1;chkGameEnd();}if(!g||!g.sans.length||g.saved)return;g.saved=1;g.rid=Date.now();const ai=g.mode==='ai';GS.unshift({id:g.rid,date:new Date().toISOString().slice(0,10),mode:g.train?'train':g.mode,title:g.over||'中断',res:g.res||'*',sans:g.sans.slice(),white:g.names?g.names.w:ai?(g.hc==='w'?'あなた':'Quiet AI '+g.elo):'白',black:g.names?g.names.b:ai?(g.hc==='b'?'あなた':'Quiet AI '+g.elo):'黒'});saveG();}
-function listUI(){$('#gl').innerHTML=GS.length?GS.map(r=>`<div class="card gl"><div><b>${esc(r.title)}</b><br><small>${{ai:'AI対局',online:'プライベート対局',train:'トレーニング',local:'一台対局',pgn:'読込棋譜'}[r.mode]||''} · ${esc(r.date)} · ${r.sans.length}手</small></div><span class="sp"></span><button data-v="${r.id}" data-ic="play">振り返る</button><button class="dg" data-d="${r.id}" data-ic="trash">削除</button></div>`).join(''):'<div class="card">まだ記録がありません。対局を終えると、ここに保存されます。</div>';
-  $$('#gl [data-ic]').forEach(b=>b.insertAdjacentHTML('afterbegin',ic(b.dataset.ic)));}
-$('#gl').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v)openRev(+b.dataset.v);if(b.dataset.d)ask('この記録を削除しますか?(元に戻せません)',()=>{GS=GS.filter(x=>x.id!==+b.dataset.d);saveG();listUI();});};
+let rfilter='all';const rsel=new Set();
+function listUI(){const L=GS.filter(r=>rfilter==='all'||r.fav),MN={ai:'AI対局',online:'プライベート対局',train:'トレーニング',local:'一台対局',pgn:'読込棋譜'};
+  $('#gl').innerHTML=L.length?L.map(r=>`<div class="card gl"><button class="cb" role="checkbox" aria-checked="${rsel.has(r.id)}" data-k="${r.id}" aria-label="選択">${ic('check')}</button><div><b>${esc(r.title)}</b><br><small>${MN[r.mode]||''} · ${esc(r.date)} · ${r.sans.length}手</small></div><span class="sp"></span><button class="fv ${r.fav?'on':''}" data-s="${r.id}" aria-label="お気に入り" title="お気に入り">${ic('star')}</button><button data-v="${r.id}" data-ic="play">振り返る</button><button class="dg" data-d="${r.id}" data-ic="trash">削除</button></div>`).join(''):`<div class="card">${rfilter==='fav'?'お気に入りの対局が、まだありません。星のボタンで追加できます。':'まだ記録がありません。対局を終えると、ここに保存されます。'}</div>`;
+  $$('#gl [data-ic]').forEach(b=>b.insertAdjacentHTML('afterbegin',ic(b.dataset.ic)));$$('#rtabs button').forEach(b=>b.classList.toggle('on',b.dataset.f===rfilter));$('#rmsg').textContent=rsel.size?`${rsel.size}件を選択中`:'';}
+$('#gl').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.k){const id=+b.dataset.k;rsel.has(id)?rsel.delete(id):rsel.add(id);b.setAttribute('aria-checked',rsel.has(id));$('#rmsg').textContent=rsel.size?`${rsel.size}件を選択中`:'';return;}
+  if(b.dataset.s){const r=GS.find(x=>x.id===+b.dataset.s);if(r){r.fav=r.fav?0:1;saveG();listUI();}return;}
+  if(b.dataset.v)openRev(+b.dataset.v);
+  if(b.dataset.d){const r=GS.find(x=>x.id===+b.dataset.d);ask((r&&r.fav?'お気に入りの対局です。':'')+'この記録を削除しますか?(元に戻せません)',()=>{GS=GS.filter(x=>x.id!==+b.dataset.d);rsel.delete(+b.dataset.d);saveG();listUI();});}};
+$('#rtabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;rfilter=b.dataset.f;listUI();};
+$('#rsa').onclick=()=>{GS.filter(r=>rfilter==='all'||r.fav).forEach(r=>rsel.add(r.id));listUI();};$('#rsn').onclick=()=>{rsel.clear();listUI();};
+function delIds(t){const ids=new Set(t.map(r=>r.id));GS=GS.filter(r=>!ids.has(r.id));ids.forEach(i=>rsel.delete(i));saveG();listUI();}
+$('#rdel').onclick=()=>{const t=GS.filter(r=>rsel.has(r.id));if(!t.length){$('#rmsg').textContent='削除する対局が、選択されていません。';return;}const f=t.filter(r=>r.fav).length;ask(f?`お気に入りの対局が ${f} 件含まれています。選択した ${t.length} 件を、すべて削除しますか?(元に戻せません)`:`選択した ${t.length} 件を削除しますか?(元に戻せません)`,()=>delIds(t));};
+$('#rdnf').onclick=()=>{const t=GS.filter(r=>rsel.has(r.id)&&!r.fav),f=GS.filter(r=>rsel.has(r.id)&&r.fav).length;if(!t.length){$('#rmsg').textContent='削除できる対局(お気に入り以外)が、選択されていません。';return;}ask(`選択した対局のうち、お気に入り以外の ${t.length} 件を削除します。お気に入りの ${f} 件は、残ります。よろしいですか?(元に戻せません)`,()=>delIds(t));};
 $('#impb').onclick=()=>{$('#ie').textContent='';$('#imp').showModal();};
 $('#pf').onchange=()=>{const f=$('#pf').files[0];if(f){const r=new FileReader();r.onload=()=>{$('#pt').value=r.result;};r.readAsText(f);}};
 $('#pgo').onclick=()=>{try{const p=QCPGN.parse($('#pt').value);GS.unshift({id:Date.now(),date:p.date||new Date().toISOString().slice(0,10),mode:'pgn',title:p.white+' vs '+p.black,res:p.result,sans:p.sans,white:p.white,black:p.black});saveG();$('#imp').close();$('#pt').value='';listUI();}catch(e){$('#ie').textContent=e.message;}};
@@ -173,7 +186,7 @@ $('#rdl').onclick=()=>{const r=rv.r,u=URL.createObjectURL(new Blob([QCPGN.toPGN(
 document.addEventListener('keydown',e=>{if(!rv||$('#p-rev').hidden)return;if(e.key==='ArrowLeft')rgo(rv.i-1);if(e.key==='ArrowRight')rgo(rv.i+1);});
 /* tactics */
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>ymd(new Date());
-S.tr=S.tr||{lo:340,hi:740,mode:'life',limit:3,order:'asc'};S.daily=S.daily||{};if(S.tr.retry===undefined)S.tr.retry=false;const HK='qct1';let HS=[];try{HS=JSON.parse(localStorage.getItem(HK)||'[]')}catch(e){}const saveT=()=>{try{localStorage.setItem(HK,JSON.stringify(HS.slice(0,30)))}catch(e){}};S.dOff=S.dOff||0;
+S.tr=S.tr||{lo:340,hi:740,mode:'life',limit:3,order:'asc'};S.daily=S.daily||{};if(S.tr.retry===undefined)S.tr.retry=false;const HK='qct1';let HS=[];try{HS=JSON.parse(localStorage.getItem(HK)||'[]')}catch(e){}const saveT=()=>{try{localStorage.setItem(HK,JSON.stringify(HS.slice(0,30)))}catch(e){}syncSoon();};S.dOff=S.dOff||0;
 let PZ=null,ss=null,ctx='',gback='',tp=null;
 const gotPZ=raw=>{PZ=QCPZ.prep(raw);tactUI();};
 setTimeout(()=>{if(window.__PZ)gotPZ(window.__PZ);else fetch('puzzles.json').then(r=>r.json()).then(gotPZ).catch(()=>{});},0);
@@ -241,7 +254,7 @@ $('#pzback').onclick=()=>{const c=ctx;tp=null;if(c==='guide'&&gback==='sess'){ct
 window._qc={get wv(){return wv},get g(){return g},get tp(){return tp},get ss(){return ss}};
 /* rating check */
 const KK='qck1',KHK='qckh1';let K=null,KH=[];try{K=JSON.parse(localStorage.getItem(KK)||'null');KH=JSON.parse(localStorage.getItem(KHK)||'[]')}catch(e){}
-const saveK=()=>{try{localStorage.setItem(KK,JSON.stringify(K));localStorage.setItem(KHK,JSON.stringify(KH.slice(0,30)))}catch(e){}};
+const saveK=()=>{try{localStorage.setItem(KK,JSON.stringify(K));localStorage.setItem(KHK,JSON.stringify(KH.slice(0,30)))}catch(e){}syncSoon();};
 const clampE=v=>Math.max(100,Math.min(3000,Math.round(v)));
 const halfNow=()=>Math.max(80,Math.round(K.half0*(1-.05*K.games.length)/10)*10);
 function chkUI(){const c=$('#ckc'),dis=PZ?'':'disabled';let t;
@@ -263,7 +276,7 @@ function qRec(ok){QCPZ.qAnswer(K.z,tp.p,ok);saveK();hud();if(ok){const me=K;setT
 $('#pzq').onclick=()=>{if(tp&&tp.state==='play'&&ctx==='quiz'){tp.skipped=true;tp.state='fail';pzDone(false);}};
 $('#pzn').onclick=()=>{ctx='quiz';qNext();};
 $('#pzx').onclick=()=>ask('この測定を取り消しますか?(いまの推定Eloは変わりません)',()=>{K=null;saveK();tp=null;show('chk');});
-function ckGame(){const hc=K.games.length%2===0?'w':'b';newGame('ai',hc,clampE(K.est));g.chk=1;render();}
+function ckGame(){if(guard(ckGame))return;const hc=K.games.length%2===0?'w':'b';newGame('ai',hc,clampE(K.est));g.chk=1;render();}
 $('#ckn').onclick=()=>show('chk');
 function chkGameEnd(){if(!K)return;const w=g.hc==='w',sc=g.res==='1/2-1/2'?.5:((g.res==='1-0')===w?1:0);K.games.push({sc,elo:g.elo});K.est=clampE(K.est+30*(2*sc-1));
   if(K.phase==='games'&&K.games.length>=3){K.phase='done';ckFin(true);}else if(K.phase==='done')ckFin(false);saveK();}
@@ -275,7 +288,7 @@ const CL=[['Gentle','とてもやさしく',-150],['Calm','やさしく',-75],['
 function tlUI(){$('#clv').innerHTML=CL.map((l,i)=>`<button class="${i===tl?'on':''}" data-l="${i}"><b>${l[0]}</b><small>${l[1]}</small><small>${l[2]===null?'自由に設定':(l[2]>0?'+':'')+l[2]+' Elo'}</small></button>`).join('');$('#clc').hidden=tl!==5;
   const t=tl===5?+$('#cle').value:S.elo+CL[tl][2];$('#cld').textContent='コーチの目標:'+Math.max(100,t||600)+' Elo(あなたの推定 '+eloTxtF()+(S.meas?' Elo':'。未測定のため、仮の基準 800 から計算')+')';}
 $('#clv').onclick=e=>{const b=e.target.closest('button');if(b){tl=+b.dataset.l;tlUI();}};$('#cle').oninput=tlUI;
-$('#cgo').onclick=()=>{const hc=$('#ccol').value==='r'?(Math.random()<.5?'w':'b'):$('#ccol').value,t=tl===5?+$('#cle').value:S.elo+CL[tl][2];newGame('ai',hc,clampE(t||600),tcOf(2));g.train=1;g.va=null;render();};
+$('#cgo').onclick=function cgo1(){if(guard(cgo1))return;const hc=$('#ccol').value==='r'?(Math.random()<.5?'w':'b'):$('#ccol').value,t=tl===5?+$('#cle').value:S.elo+CL[tl][2];newGame('ai',hc,clampE(t||600),tcOf(2));g.train=1;g.va=null;render();};
 function addBadge(){const b=BG[g.va.an.cls];if(!b||g.va.an.cls==='good')return;const ord=[...Array(64).keys()];if(g.flip)ord.reverse();const c=$('#bd').children[ord.indexOf(g.va.m.to)];if(c&&!c.querySelector('.bg'))c.insertAdjacentHTML('beforeend',`<span class="bg" style="background:${b[1]}">${b[0]}</span>`);}
 function coachEval(s0,m,ns,next){const gg=g,ply=g.sans.length;g.busy=true;$('#undo').disabled=true;$('#st').textContent='コーチが確認しています…';
   const fin=an=>{if(g!==gg)return;let F=null,obv=false;g.busy=false;$('#undo').disabled=g.sans.length<1;if(an){F=QCAN.flow(s0,m,an);obv=(an.cls==='blunder'||(an.cls==='mistake'&&/を取る|チェックメイト/.test(F.sumPlayed)))&&!!(F.bad||F.alert);g.va={ply,an,s0,m,best:F.best,obv};const b=BG[an.cls];
@@ -386,16 +399,16 @@ const rcodeGen=()=>Array.from({length:6},()=>CODEA[Math.random()*CODEA.length|0]
 const savePtr=()=>{try{localStorage.setItem('qcroom',JSON.stringify({code:rcode}))}catch(e){}},clearPtr=()=>{try{localStorage.removeItem('qcroom')}catch(e){}};
 async function netConn(){if(NETC)return NETC;const cfg=window.QC_FIREBASE,mock=/[?&]mock=1/.test(location.search);if(!mock&&(!cfg||!cfg.databaseURL))throw new Error('オンライン対局の設定(databaseURL)が、まだ入っていません。firebase-config.js を確認してください。');NETC=await QCNet.connect({mock,cfg});return NETC;}
 const myColor=v=>NETC.uid===v.host?v.hc:(v.hc==='w'?'b':'w');
-function openOnlineTab(){$$('.pt').forEach(x=>x.classList.toggle('on',x.dataset.pt==='online'));$('#pt-local').hidden=true;$('#pt-online').hidden=false;onlineUI();}
+function openOnlineTab(){$$('.pt').forEach(x=>x.classList.toggle('on',x.dataset.pt==='online'));$('#pt-local').hidden=true;$('#pt-online').hidden=false;onlineUI();reList();}
 function onlineUI(){const w=rcode&&room&&room.status==='wait';$('#on-form').hidden=!!w;$('#on-wait').hidden=!w;if(w){$('#onc2').textContent=rcode;const t=room.tc&&room.tc.b?`${room.tc.b/60}分 + ${room.tc.i||0}秒`:'時間無制限';$('#onti').textContent=`${t} · あなたは${myColor(room)==='w'?'白':'黒'}`;}}
-async function onMake(){omsg('');const db=await netConn(),name=($('#onn').value||'あなた').slice(0,12),tc=tcOf(4);let hc=$('#onc').value;if(hc==='r')hc=Math.random()<.5?'w':'b';
+async function onMake(){if(guard(()=>onMake().catch(e=>omsg(friendlyErr(e)))))return;omsg('');const db=await netConn(),name=($('#onn').value||(ACC&&ACC.name)||'あなた').slice(0,12),tc=tcOf(4);let hc=$('#onc').value;if(hc==='r')hc=Math.random()<.5?'w':'b';
   for(let i=0;i<8;i++){const code=rcodeGen(),r=await db.tx('rooms/'+code,cur=>cur===null?{host:db.uid,hostName:name,hostElo:eloTxtF(),hc,tc:{b:tc[0],i:tc[1]},created:db.now(),status:'wait',n:0}:undefined);
-    if(r.committed&&r.value){rcode=code;savePtr();watchRoom();return;}}throw new Error('コードを作れませんでした。もう一度お試しください。');}
+    if(r.committed&&r.value){rcode=code;savePtr();watchRoom();db.set('users/'+db.uid+'/rooms/'+code,true).catch(()=>{});return;}}throw new Error('コードを作れませんでした。もう一度お試しください。');}
 const friendlyErr=e=>{const m=(e&&e.message)||String(e);if(/[\u3040-\u30ff\u4e00-\u9fff]/.test(m))return m;if(/permission/i.test(m))return 'この部屋には参加できません。コードを確認するか、満員・終了済みでないか確認してください。';if(/network|offline|unavailable|timeout/i.test(m))return '通信に失敗しました。接続を確認してください。';return '予期しないエラーが起きました。もう一度お試しください。';};
-async function onJoin(){omsg('');const code=$('#onj').value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code))throw new Error('6文字のコードを入力してください。');const db=await netConn(),name=($('#onn').value||'ゲスト').slice(0,12);
+async function onJoin(){if(guard(()=>onJoin().catch(e=>omsg(friendlyErr(e)))))return;omsg('');const code=$('#onj').value.trim().toUpperCase();if(!/^[A-HJ-NP-Z2-9]{6}$/.test(code))throw new Error('6文字のコードを入力してください。');const db=await netConn(),name=($('#onn').value||(ACC&&ACC.name)||'ゲスト').slice(0,12);
   const pre=await db.get('rooms/'+code);if(!pre)throw new Error('その部屋は見つかりません。コードをもう一度確認してください。');
   const r=await db.tx('rooms/'+code,cur=>{if(cur===null)return cur;if(cur.host===db.uid||cur.guest===db.uid)return undefined;if(cur.guest||cur.status!=='wait'||(cur.created&&db.now()-cur.created>7*864e5))return undefined;cur.guest=db.uid;cur.guestName=name;cur.guestElo=eloTxtF();cur.status='play';cur.ts=db.now();return cur;}),v=r.value;
-  if(!v)throw new Error('その部屋は見つかりません。コードをもう一度確認してください。');if(v.host!==db.uid&&v.guest!==db.uid)throw new Error('その部屋は、すでに始まっているか、終了しています。');rcode=code;savePtr();watchRoom();}
+  if(!v)throw new Error('その部屋は見つかりません。コードをもう一度確認してください。');if(v.host!==db.uid&&v.guest!==db.uid)throw new Error('その部屋は、すでに始まっているか、終了しています。');rcode=code;savePtr();watchRoom();db.set('users/'+db.uid+'/rooms/'+code,true).catch(()=>{});}
 function watchRoom(){if(runsub)runsub();runsub=NETC.on('rooms/'+rcode,onRoom);}
 function onRoom(v){if(v===null){roomGone();return;}room=v;if(v.status==='wait'){onlineUI();if($('#p-priv').hidden&&(!g||g.mode!=='online')){show('priv');openOnlineTab();}return;}
   if(!g||g.mode!=='online'||g.code!==rcode)startOnline(v);syncGame(v);}
@@ -419,9 +432,9 @@ $('#ofy').onclick=async()=>{$('#of').close();const db=NETC;try{await db.tx('room
   if(o.type==='draw'){cur.status='over';cur.result='1/2-1/2';cur.reason='合意により引き分けです';cur.offer=null;return cur;}
   const hs=toArr(cur.h),reqW=(o.by===cur.host?cur.hc:(cur.hc==='w'?'b':'w'))==='w',k=((hs.length%2===1)===reqW)?1:2;if(hs.length<k)return undefined;hs.length-=k;cur.h=hs.length?hs:null;cur.n=hs.length;cur.ts=db.now();cur.offer=null;return cur;});}catch(e){}};
 $('#ofn').onclick=async()=>{$('#of').close();try{await NETC.update('rooms/'+g.code,{offer:null});}catch(e){}};
-async function onlineSaved(){if(g.nsv)return;g.nsv=1;recordCurrent();clearPtr();const db=NETC,code=g.code;try{await db.tx('rooms/'+code,cur=>{if(cur===null)return cur;cur.saved=cur.saved||{};cur.saved[db.uid]=true;return Object.keys(cur.saved).length>=2?null:cur;});}catch(e){}}
+async function onlineSaved(){if(g.nsv)return;g.nsv=1;recordCurrent();clearPtr();const db=NETC,code=g.code;db.remove('users/'+db.uid+'/rooms/'+code).catch(()=>{});try{await db.tx('rooms/'+code,cur=>{if(cur===null)return cur;cur.saved=cur.saved||{};cur.saved[db.uid]=true;return Object.keys(cur.saved).length>=2?null:cur;});}catch(e){}}
 $('#onmk').onclick=()=>onMake().catch(e=>omsg(friendlyErr(e)));$('#onjb').onclick=()=>onJoin().catch(e=>omsg(friendlyErr(e)));
-$('#onx').onclick=async()=>{if(runsub)runsub();runsub=null;try{if(room&&room.status==='wait'&&room.host===NETC.uid)await NETC.remove('rooms/'+rcode);}catch(e){}room=null;rcode='';clearPtr();onlineUI();};
+$('#onx').onclick=async()=>{if(runsub)runsub();runsub=null;try{if(room&&room.status==='wait'&&room.host===NETC.uid)await NETC.remove('rooms/'+rcode);NETC.remove('users/'+NETC.uid+'/rooms/'+rcode).catch(()=>{});}catch(e){}room=null;rcode='';clearPtr();onlineUI();reList();};
 $('#oncp').onclick=async()=>{const u=location.origin+location.pathname+'?room='+rcode;try{await navigator.clipboard.writeText(u);$('#oncp').lastChild.textContent='コピーしました';}catch(e){omsg(u);}setTimeout(()=>{$('#oncp').lastChild.textContent='招待リンクをコピー';},1500);};
 function dlText(name,text){const u=URL.createObjectURL(new Blob([text],{type:'application/x-chess-pgn'})),l=document.createElement('a');l.href=u;l.download=name;l.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}
 $('#ana').onclick=()=>{recordCurrent();if(g.rid)openRev(g.rid);};
@@ -431,8 +444,17 @@ $('#pgn').onclick=()=>{const ai=g.mode==='ai',w=g.names?g.names.w:(ai?(g.hc==='w
 /* arrows on the main board, view-only history focus, coach reset */
 function setAlert(x){g.alert=x;drawAlert();}
 function clearAlert(){if(g)g.alert=null;$('#mar').innerHTML='';}
-function drawAlert(){const x=g&&g.alert;if(!x||g.view!=null){$('#mar').innerHTML='';return;}const f=g.flip;let sv='';if(x.best)sv+=arrow(x.best.from,x.best.to,'#5b8f4a',f)+sqmark(x.best.to,'#5b8f4a',f);if(x.bad)sv+=arrow(x.bad.from,x.bad.to,'#c0443a',f)+(x.bad.cap?sqmark(x.bad.to,'#c0443a',f):'');$('#mar').innerHTML=sv;}
-function resetCoachUI(){$('#cv').innerHTML='';$('#ct').textContent='';$('#cw').hidden=true;$('#ccont').hidden=true;clearAlert();}
+function drawAlert(){const x=g&&g.alert;if(!x||g.view!=null){$('#mar').innerHTML='';return;}const f=g.flip,GR='#5b8f4a';let sv='';
+  if(x.hintFrom!==undefined)sv+=sqmark(x.hintFrom,GR,f);if(x.hint)sv+=sqmark(x.hint.from,GR,f)+arrow(x.hint.from,x.hint.to,GR,f)+sqmark(x.hint.to,GR,f);
+  if(x.bad)sv+=arrow(x.bad.from,x.bad.to,'#c0443a',f)+(x.bad.cap?sqmark(x.bad.to,'#c0443a',f):'');$('#mar').innerHTML=sv;}
+async function coachHint(){if(!g||!g.train)return;const fen=E.toFEN(cur()),gg=g;
+  if(!g.hint||g.hint.fen!==fen){g.hint={fen,best:null,lv:0};$('#ct').textContent='ヒントを考えています…';
+    try{const r=await vRun(eng=>Promise.race([eng.search(fen,{depth:12,multipv:1}),new Promise((_,j)=>setTimeout(j,15000))])),u=r[0]&&r[0].uci,m=u&&E.fromUci(cur(),u);if(!m)throw 0;if(g!==gg||E.toFEN(cur())!==fen)return;g.hint.best={from:m.from,to:m.to};}
+    catch(e){if(g===gg){$('#ct').textContent='ヒントにはStockfishが必要です(公開したサイトで動作します)。';g.hint=null;}return;}}
+  const h=g.hint;if(!h.best||h.lv>=2)return;h.lv++;setAlert(h.lv===1?{hintFrom:h.best.from}:{hint:h.best});
+  $('#ct').textContent=h.lv===1?'ヒント: この駒を動かす手が、よい候補です。もう一度押すと、行き先を矢印で示します。':'ヒント: 矢印の先に動かすのが、よい候補です。';}
+$('#chint').onclick=coachHint;
+function resetCoachUI(){if(g)g.hint=null;$('#cv').innerHTML='';$('#ct').textContent='';$('#cw').hidden=true;$('#ccont').hidden=true;clearAlert();}
 $('#ccont').onclick=()=>{const f=g.pend;g.pend=null;$('#ccont').hidden=true;clearAlert();if(f)f();};
 function gview(p){if(!g)return;const n=g.sans.length;p=Math.max(0,Math.min(n,p));const old=g.view==null?n:g.view;if(p===old)return;g.view=p>=n?null:p;g.sel=-1;const fwd=p===old+1,back=p===old-1;render(fwd?g.mvs[p-1]:back?g.mvs[old-1]:null,back);play('move');}
 $('#m0').onclick=()=>gview(0);$('#m1').onclick=()=>gview((g.view==null?g.sans.length:g.view)-1);$('#m2').onclick=()=>gview((g.view==null?g.sans.length:g.view)+1);$('#m3').onclick=()=>gview(1e3);
@@ -441,5 +463,46 @@ $('#rm0').onclick=()=>rgo(0);$('#rm1').onclick=()=>rgo(rv.i-1);$('#rm2').onclick
 document.addEventListener('keydown',e=>{if(!g||$('#p-game').hidden||document.querySelector('dialog[open]')||/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;const at=g.view==null?g.sans.length:g.view;if(e.key==='ArrowLeft')gview(at-1);if(e.key==='ArrowRight')gview(at+1);});
 $('#sum').onclick=e=>{const t=e.target.closest('td[data-c]');if(!t||!rv||!rv.an)return;const c=t.dataset.c,sd=t.dataset.s,ix=rv.an.map((x,i)=>x.cls===c&&(!sd||(sd==='w')===(i%2===0))?i:-1).filter(i=>i>=0);if(!ix.length)return;const at=ix.indexOf(rv.i-1);rgo((at>=0?ix[(at+1)%ix.length]:ix[0])+1);};
 window._qc.load=fen=>{g.st=[E.fromFEN(fen)];g.sans=[];g.mvs=[];g.reps={};g.over='';g.last=null;g.view=null;render();};
+/* back button, reconnect list, accounts & cloud sync */
+function backUI(id){const onG=id?id==='game':!$('#p-game').hidden,onR=id?id==='rev':!$('#p-rev').hidden;$('#back').hidden=!g||!!g.over||onG||onR;}
+function leaveRoom(code){if(runsub){runsub();runsub=null;}rcode='';room=null;clearPtr();onlineUI();if(!NETC||!code)return;const uid=NETC.uid;NETC.tx('rooms/'+code,cur=>{if(cur===null)return cur;cur.saved=cur.saved||{};cur.saved[uid]=true;return Object.keys(cur.saved).length>=2?null:cur;}).catch(()=>{});NETC.remove('users/'+uid+'/rooms/'+code).catch(()=>{});}
+function guard(f){if(g&&!g.over&&(g.sans.length>0||g.mode==='online')){ask('進行中の対局は、投了扱いになります。新しい対局を始めますか?',()=>{const on=g.mode==='online',code=g.code;resignNow();if(on)leaveRoom(code);f();});return true;}return false;}
+async function reList(){const box=$('#onrl');try{const db=await netConn(),m=(await db.get('users/'+db.uid+'/rooms'))||{},out=[];
+  for(const code of Object.keys(m)){const v=await db.get('rooms/'+code);if(!v||v.status==='over'||(v.created&&db.now()-v.created>7*864e5)||(v.host!==db.uid&&v.guest!==db.uid)){db.remove('users/'+db.uid+'/rooms/'+code).catch(()=>{});continue;}out.push({code,v});}
+  $('#onre').hidden=!out.length;box.innerHTML=out.map(({code,v})=>{const me=v.host===db.uid,opp=me?(v.guestName||'(まだ参加していません)'):(v.hostName||'ホスト'),oe=me?(v.guestElo||'?'):(v.hostElo||'?'),n=toArr(v.h).length,mine=myColor(v)===(n%2===0?'w':'b');
+    return `<div class="card gl"><div><b style="letter-spacing:.12em">${code}</b><br><small>相手: ${esc(opp)}${v.guestName||!me?`(Elo ${esc(oe)})`:''} · ${v.status==='wait'?'相手の参加を待っています':`${n}手目まで · ${mine?'あなたの番':'相手の番'}`}</small></div><span class="sp"></span><button data-rc="${code}" data-ic="play">再接続</button></div>`;}).join('');
+  $$('#onrl [data-ic]').forEach(b=>b.insertAdjacentHTML('afterbegin',ic(b.dataset.ic)));}catch(e){$('#onre').hidden=true;}}
+function resume(code){if(guard(()=>resume(code)))return;if(runsub){runsub();runsub=null;}room=null;rcode=code;savePtr();watchRoom();}
+$('#onrl').onclick=e=>{const b=e.target.closest('button[data-rc]');if(b)resume(b.dataset.rc);};
+/* accounts */
+const unameOk=n=>/^[A-Za-z0-9_-]{3,16}$/.test(n);
+const authErr=e=>{const c=(e&&e.code)||'',m=(e&&e.message)||'';if(/[\u3040-\u30ff\u4e00-\u9fff]/.test(m))return m;
+  if(/email-already-in-use|credential-already-in-use/.test(c))return 'そのユーザー名は、すでに使われています。';if(/invalid-credential|user-not-found|wrong-password|invalid-login/.test(c))return 'ユーザー名かパスワードが違います。';if(/weak-password/.test(c))return 'パスワードは、6文字以上にしてください。';
+  if(/operation-not-allowed/.test(c))return 'メール/パスワードのログインが、Firebaseで有効になっていません。';if(/network|unavailable/.test(c+m))return '通信に失敗しました。接続を確認してください。';if(/too-many/.test(c))return '試行が多すぎます。しばらくしてからお試しください。';return friendlyErr(e);};
+function accUI(){const on=!!ACC;$('#ac-out').hidden=on;$('#ac-in').hidden=!on;if(on){$('#acname').textContent=ACC.name;$('#acst').textContent=ACC.last?'最終同期: '+new Date(ACC.last).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'同期しています…';if(!$('#onn').value)$('#onn').value=ACC.name;}$('.me b').textContent=on?ACC.name:'あなたのスペース';}
+const SKEYS=['elo','meas','th','ps','font','cc','snd','vol','tr','daily','dOff','aoff','tcb','tci'];
+const packRec=r=>({id:r.id,date:r.date,mode:r.mode,title:r.title,res:r.res,sans:r.sans.join(' '),white:r.white||'',black:r.black||'',fav:r.fav?1:0});
+const unpackRec=o=>({id:+o.id,date:o.date,mode:o.mode,title:o.title,res:o.res,sans:String(o.sans||'').split(' ').filter(Boolean),white:o.white,black:o.black,fav:o.fav?1:0});
+const clean=v=>JSON.parse(JSON.stringify(v));
+function syncSoon(){if(!ACC||!NETC)return;clearTimeout(ACC.t);ACC.t=setTimeout(cloudPush,2500);}
+async function cloudPush(){if(!ACC||!NETC)return;const db=NETC;try{const s={};SKEYS.forEach(k=>{if(S[k]!==undefined)s[k]=S[k];});const g2={};GS.slice(0,60).forEach(r=>g2[r.id]=packRec(r));const h2={};HS.slice(0,30).forEach(x=>h2[x.id]=x);const k2={};KH.slice(0,30).forEach(x=>k2[x.t]=x);
+  await db.set('users/'+db.uid+'/d',clean({s,su:S.ts||0,g:g2,h:h2,k:k2,u:db.now(),name:ACC.name,elo:S.meas?S.elo:null}));ACC.last=Date.now();accUI();}catch(e){}}
+async function cloudMerge(){const db=NETC;let changed=false;const d=await db.get('users/'+db.uid+'/d');
+  if(d){if((d.su||0)>(S.ts||0)){const s=d.s||{};SKEYS.forEach(k=>{if(s[k]!==undefined)S[k]=s[k];});S.cc=S.cc||{};S.daily=S.daily||{};S.ts=d.su;try{localStorage.setItem('qc1',JSON.stringify(S));}catch(e){}changed=true;}
+    const gm=new Map(GS.map(r=>[r.id,r]));Object.values(d.g||{}).forEach(o=>{const r=unpackRec(o),l=gm.get(r.id);if(!l)gm.set(r.id,r);else if(r.fav&&!l.fav)l.fav=1;});GS=[...gm.values()].sort((x,y)=>y.id-x.id).slice(0,60);
+    const hm=new Map(HS.map(x=>[x.id,x]));Object.values(d.h||{}).forEach(x=>{if(!hm.has(x.id))hm.set(x.id,x);});HS=[...hm.values()].sort((x,y)=>y.id-x.id).slice(0,30);
+    const km=new Map(KH.map(x=>[x.t,x]));Object.values(d.k||{}).forEach(x=>{if(!km.has(x.t))km.set(x.t,x);});KH=[...km.values()].sort((x,y)=>y.t-x.t).slice(0,30);saveG();saveT();saveK();}
+  await cloudPush();return changed;}
+function resetOnline(){if(runsub){runsub();runsub=null;}room=null;rcode='';clearPtr();onlineUI();}
+async function accDo(kind){const n=$('#acn').value.trim(),p=$('#acp').value,m=$('#acm');m.textContent='';
+  if(!unameOk(n))return void(m.textContent='ユーザー名は、3〜16文字の英数字・_・- で入力してください。');if(p.length<6)return void(m.textContent='パスワードは、6文字以上にしてください。');
+  try{m.textContent='通信しています…';const db=await netConn();if(kind==='reg')await db.auth.register(n,p);else{await db.auth.login(n,p);resetOnline();}
+    const u=db.auth.user();ACC={name:u.name||n,last:0};try{localStorage.setItem('qcauth','1');}catch(e){}accUI();$('#acp').value='';m.textContent=kind==='reg'?'登録しました。この端末のデータを、アカウントに保存します。':'ログインしました。データを同期しています…';
+    const ch=await cloudMerge();accUI();if(ch){m.textContent='クラウドの設定を反映するため、再読み込みします…';setTimeout(()=>location.reload(),900);}else m.textContent=kind==='reg'?'登録しました。':'ログインしました。';}
+  catch(e){m.textContent=authErr(e);}}
+$('#acl').onclick=()=>accDo('login');$('#acr').onclick=()=>accDo('reg');
+$('#acs').onclick=async()=>{if(!ACC)return;$('#acm').textContent='同期しています…';try{await cloudMerge();$('#acm').textContent='同期しました。';}catch(e){$('#acm').textContent=authErr(e);}accUI();};
+$('#aco').onclick=()=>ask('ログアウトしますか?(この端末のデータは、残ります)',async()=>{try{await NETC.auth.logout();}catch(e){}try{localStorage.removeItem('qcauth');}catch(e){}ACC=null;resetOnline();accUI();$('#acm').textContent='ログアウトしました。';});
+(async()=>{if(!localStorage.getItem('qcauth'))return;try{const db=await netConn(),u=db.auth.user();if(u&&!u.anon){ACC={name:u.name||'',last:0};accUI();cloudMerge().then(()=>accUI()).catch(()=>{});}else localStorage.removeItem('qcauth');}catch(e){}})();
 psUI();applyCC();thUI();lvUI();show('home');
 })();
