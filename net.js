@@ -9,15 +9,26 @@ function mock(){const K='qcmock';let uid=sessionStorage.getItem('qcuid');if(!uid
   const L=[],notify=()=>L.slice().forEach(l=>{const v=getp(rd(),l.p),j=JSON.stringify(v);if(j!==l.j){l.j=j;l.cb(v==null?null:JSON.parse(j));}});
   addEventListener('storage',e=>{if(e.key===K)notify();});
   const lock=f=>navigator.locks?navigator.locks.request('qcmock',()=>f()):Promise.resolve().then(f),save=o=>{localStorage.setItem(K,JSON.stringify(prune(o)));notify();},cp=v=>v==null?null:JSON.parse(JSON.stringify(v));
-  return{uid,now:()=>Date.now(),off:()=>0,get:async p=>cp(getp(rd(),p)),set:(p,v)=>lock(()=>{save(setp(rd(),p,sv(v)));}),
+  const UK='qcmock_users',us=()=>{try{return JSON.parse(localStorage.getItem(UK)||'{}')}catch(e){return{}}};let cu=sessionStorage.getItem('qcuser')||null;
+  const err=(c,m)=>{const e=new Error(m);e.code=c;return e;},cuid=()=>cu&&us()[cu]?us()[cu].uid:uid;
+  const auth={user:()=>cu&&us()[cu]?{uid:us()[cu].uid,name:us()[cu].name,anon:false}:{uid,name:null,anon:true},
+    register:async(n,p)=>{const k=n.toLowerCase(),U=us();if(U[k])throw err('auth/email-already-in-use','exists');U[k]={pw:p,uid:cuid(),name:n};localStorage.setItem(UK,JSON.stringify(U));cu=k;sessionStorage.setItem('qcuser',k);},
+    login:async(n,p)=>{const k=n.toLowerCase(),U=us();if(!U[k]||U[k].pw!==p)throw err('auth/invalid-credential','bad');cu=k;sessionStorage.setItem('qcuser',k);},
+    logout:async()=>{cu=null;sessionStorage.removeItem('qcuser');}};
+  return{get uid(){return cuid();},auth,now:()=>Date.now(),off:()=>0,get:async p=>cp(getp(rd(),p)),set:(p,v)=>lock(()=>{save(setp(rd(),p,sv(v)));}),
     update:(p,u)=>lock(()=>{const o=rd();for(const k in u)setp(o,p+'/'+k,sv(u[k]));save(o);}),remove:p=>lock(()=>{save(setp(rd(),p,null));}),
     tx:(p,fn)=>lock(()=>{const o=rd(),cur=getp(o,p),r=fn(cp(cur));if(r===undefined)return{committed:false,value:cp(cur)};save(setp(o,p,sv(r)));return{committed:true,value:cp(r)};}),
     on:(p,cb)=>{const l={p,cb,j:undefined};L.push(l);setTimeout(()=>{const v=getp(rd(),p);l.j=JSON.stringify(v);cb(cp(v));},0);return()=>{const i=L.indexOf(l);if(i>=0)L.splice(i,1);};}};}
 async function firebase(cfg){const V='10.12.2',B='https://www.gstatic.com/firebasejs/'+V+'/';
   const [A,D,AU]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-database.js'),import(B+'firebase-auth.js')]);
   const app=A.initializeApp(cfg),db=D.getDatabase(app),au=AU.getAuth(app);
-  await new Promise((res,rej)=>{const u=AU.onAuthStateChanged(au,x=>{if(x){u();res();}});AU.signInAnonymously(au).catch(rej);});
+  await new Promise((res,rej)=>{let done=false;const u=AU.onAuthStateChanged(au,async x=>{if(done)return;if(x){done=true;u();res();}else{try{await AU.signInAnonymously(au);}catch(e){done=true;u();rej(e);}}});});
+  const mail=n=>n.toLowerCase()+'@users.quietchess.invalid';
+  const auth={user:()=>({uid:au.currentUser.uid,name:au.currentUser.displayName,anon:au.currentUser.isAnonymous}),
+    register:async(n,p)=>{const u=au.currentUser,cr=AU.EmailAuthProvider.credential(mail(n),p);if(u&&u.isAnonymous)await AU.linkWithCredential(u,cr);else await AU.createUserWithEmailAndPassword(au,mail(n),p);await AU.updateProfile(au.currentUser,{displayName:n});},
+    login:async(n,p)=>{await AU.signInWithEmailAndPassword(au,mail(n),p);},
+    logout:async()=>{await AU.signOut(au);await AU.signInAnonymously(au);}};
   let off=0;D.onValue(D.ref(db,'.info/serverTimeOffset'),s=>{off=s.val()||0;});
-  return{uid:au.currentUser.uid,now:()=>Date.now()+off,off:()=>off,get:p=>D.get(D.ref(db,p)).then(s=>s.val()),set:(p,v)=>D.set(D.ref(db,p),v),update:(p,o)=>D.update(D.ref(db,p),o),remove:p=>D.remove(D.ref(db,p)),
+  return{get uid(){return au.currentUser.uid;},auth,now:()=>Date.now()+off,off:()=>off,get:p=>D.get(D.ref(db,p)).then(s=>s.val()),set:(p,v)=>D.set(D.ref(db,p),v),update:(p,o)=>D.update(D.ref(db,p),o),remove:p=>D.remove(D.ref(db,p)),
     tx:(p,fn)=>D.runTransaction(D.ref(db,p),fn).then(r=>({committed:r.committed,value:r.snapshot.val()})),on:(p,cb)=>D.onValue(D.ref(db,p),s=>cb(s.val()))};}
 const api={connect:o=>o.mock?Promise.resolve(mock()):firebase(o.cfg)};if(typeof module!=='undefined')module.exports=api;else root.QCNet=api;})(this);
