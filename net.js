@@ -11,11 +11,12 @@ function mock(){const K='qcmock';let uid=sessionStorage.getItem('qcuid');if(!uid
   const lock=f=>navigator.locks?navigator.locks.request('qcmock',()=>f()):Promise.resolve().then(f),save=o=>{localStorage.setItem(K,JSON.stringify(prune(o)));notify();},cp=v=>v==null?null:JSON.parse(JSON.stringify(v));
   const UK='qcmock_users',us=()=>{try{return JSON.parse(localStorage.getItem(UK)||'{}')}catch(e){return{}}};let cu=sessionStorage.getItem('qcuser')||null;
   const err=(c,m)=>{const e=new Error(m);e.code=c;return e;},cuid=()=>cu&&us()[cu]?us()[cu].uid:uid;
+  const presence=p=>{const set=()=>{const o=rd();if(getp(o,p.split('/').slice(0,2).join('/'))==null)return;save(setp(o,p,true));},off=()=>{try{save(setp(rd(),p,null));}catch(e){}};lock(()=>set());addEventListener('pagehide',off);return()=>{removeEventListener('pagehide',off);lock(off);};};
   const auth={user:()=>cu&&us()[cu]?{uid:us()[cu].uid,name:us()[cu].name,anon:false}:{uid,name:null,anon:true},
     register:async(n,p)=>{const k=n.toLowerCase(),U=us();if(U[k])throw err('auth/email-already-in-use','exists');U[k]={pw:p,uid:cuid(),name:n};localStorage.setItem(UK,JSON.stringify(U));cu=k;sessionStorage.setItem('qcuser',k);},
     login:async(n,p)=>{const k=n.toLowerCase(),U=us();if(!U[k]||U[k].pw!==p)throw err('auth/invalid-credential','bad');cu=k;sessionStorage.setItem('qcuser',k);},
     logout:async()=>{cu=null;sessionStorage.removeItem('qcuser');}};
-  return{get uid(){return cuid();},auth,now:()=>Date.now(),off:()=>0,get:async p=>cp(getp(rd(),p)),set:(p,v)=>lock(()=>{save(setp(rd(),p,sv(v)));}),
+  return{get uid(){return cuid();},auth,presence,now:()=>Date.now(),off:()=>0,get:async p=>cp(getp(rd(),p)),set:(p,v)=>lock(()=>{save(setp(rd(),p,sv(v)));}),
     update:(p,u)=>lock(()=>{const o=rd();for(const k in u)setp(o,p+'/'+k,sv(u[k]));save(o);}),remove:p=>lock(()=>{save(setp(rd(),p,null));}),
     tx:(p,fn)=>lock(()=>{const o=rd(),cur=getp(o,p),r=fn(cp(cur));if(r===undefined)return{committed:false,value:cp(cur)};save(setp(o,p,sv(r)));return{committed:true,value:cp(r)};}),
     on:(p,cb)=>{const l={p,cb,j:undefined};L.push(l);setTimeout(()=>{const v=getp(rd(),p);l.j=JSON.stringify(v);cb(cp(v));},0);return()=>{const i=L.indexOf(l);if(i>=0)L.splice(i,1);};}};}
@@ -29,6 +30,7 @@ async function firebase(cfg){const V='10.12.2',B='https://www.gstatic.com/fireba
     login:async(n,p)=>{await AU.signInWithEmailAndPassword(au,mail(n),p);},
     logout:async()=>{await AU.signOut(au);await AU.signInAnonymously(au);}};
   let off=0;D.onValue(D.ref(db,'.info/serverTimeOffset'),s=>{off=s.val()||0;});
-  return{get uid(){return au.currentUser.uid;},auth,now:()=>Date.now()+off,off:()=>off,get:p=>D.get(D.ref(db,p)).then(s=>s.val()),set:(p,v)=>D.set(D.ref(db,p),v),update:(p,o)=>D.update(D.ref(db,p),o),remove:p=>D.remove(D.ref(db,p)),
+  const presence=p=>{const r=D.ref(db,p),c=D.ref(db,'.info/connected'),un=D.onValue(c,s=>{if(s.val()===true)D.onDisconnect(r).remove().then(()=>D.set(r,true)).catch(()=>{});});return()=>{un();D.remove(r).catch(()=>{});};};
+  return{get uid(){return au.currentUser.uid;},auth,presence,now:()=>Date.now()+off,off:()=>off,get:p=>D.get(D.ref(db,p)).then(s=>s.val()),set:(p,v)=>D.set(D.ref(db,p),v),update:(p,o)=>D.update(D.ref(db,p),o),remove:p=>D.remove(D.ref(db,p)),
     tx:(p,fn)=>D.runTransaction(D.ref(db,p),fn).then(r=>({committed:r.committed,value:r.snapshot.val()})),on:(p,cb)=>D.onValue(D.ref(db,p),s=>cb(s.val()))};}
 const api={connect:o=>o.mock?Promise.resolve(mock()):firebase(o.cfg)};if(typeof module!=='undefined')module.exports=api;else root.QCNet=api;})(this);
