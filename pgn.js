@@ -2,8 +2,8 @@
 (function(root){'use strict';const E=root.QCEngine||require('./engine.js');
 const norm=t=>t.replace(/[+#!?]/g,'').replace(/0/g,'O').replace(/e\.p\./,'');
 const wrap=s=>{let l='',o=[];for(const x of s.split(' ')){if((l+x).length>78){o.push(l.trim());l='';}l+=x+' ';}o.push(l.trim());return o.join('\n');};
-function toPGN(g){const tg=[['Event',g.event||'Quiet Chess'],['Site','Quiet Chess'],['Date',(g.date||'').replace(/-/g,'.')||'????.??.??'],['White',g.white||'White'],['Black',g.black||'Black'],['Result',g.result||'*']];
- let m='';g.sans.forEach((x,i)=>{if(i%2===0)m+=(i/2+1)+'. ';m+=x+' ';});m+=g.result||'*';
+function toPGN(g){const tg=[['Event',g.event||'Quiet Chess'],['Site','Quiet Chess'],['Date',(g.date||'').replace(/-/g,'.')||'????.??.??'],['White',g.white||'White'],['Black',g.black||'Black'],['Result',g.result||'*']];if(g.fen)tg.push(['SetUp','1'],['FEN',g.fen]);const bf=!!(g.fen&&g.fen.split(' ')[1]==='b');
+ let m='';g.sans.forEach((x,i)=>{const j=i+(bf?1:0);if(j%2===0)m+=(j/2+1)+'. ';else if(i===0)m+='1... ';m+=x+' ';});m+=g.result||'*';
  return tg.map(([k,v])=>`[${k} "${v}"]`).join('\n')+'\n\n'+wrap(m)+'\n';}
 function parse(txt){txt=txt.replace(/\r/g,'');const games=txt.split(/(?=\[Event )/).filter(x=>x.trim());let t=games[0]||txt;
  const tags={};t.replace(/\[(\w+)\s+"([^"]*)"\]/g,(a,k,v)=>{tags[k]=v;return a;});
