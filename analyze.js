@@ -6,13 +6,16 @@ const V={p:1,n:3,b:3,r:5,q:9,k:99};
 function uciEngine(tp){let cb=null;tp.onLine(d=>cb&&cb(d));tp.send('uci');
  return {search(fen,o){return new Promise(res=>{const best={};cb=d=>{if(d.startsWith('info')&&/ multipv \d/.test(d)){const mp=+d.match(/multipv (\d+)/)[1],m=d.match(/score (cp|mate) (-?\d+)/),pv=d.match(/ pv (.+)$/);if(m&&pv){const u=pv[1].trim().split(' ');best[mp]={[m[1]]:+m[2],uci:u[0],pv:u.slice(0,8)};}}
   else if(d.startsWith('bestmove'))res(Object.keys(best).sort().map(k=>best[k]));};
-  tp.send('setoption name MultiPV value '+o.multipv);tp.send('position fen '+fen);tp.send('go depth '+o.depth);});},close(){tp.close&&tp.close();}};}
+  tp.send('ucinewgame');tp.send('setoption name MultiPV value '+o.multipv);tp.send('position fen '+fen);tp.send('go depth '+o.depth);});},close(){tp.close&&tp.close();}};}
 function sacrifice(s,m,ns){const val=V[s.b[m.from].toLowerCase()];if(val<3||val>9)return false;const cap=s.b[m.to]!=='.'?V[s.b[m.to].toLowerCase()]:0;
  const att=E.legal(ns).filter(x=>x.to===m.to).map(x=>V[ns.b[x.from].toLowerCase()]);if(!att.length)return false;
  return val-cap>=2&&(Math.min(...att)<val||!E.attacked(ns.b,m.to,s.t));}
+const CACHE=new Map(),ck=(fen,d,m)=>fen.split(' ').slice(0,4).join(' ')+'|'+d+'|'+m;
+async function evalPos(eng,fen,depth){const k=ck(fen,depth,2);if(CACHE.has(k))return JSON.parse(JSON.stringify(CACHE.get(k)));const r=await eng.search(fen,{depth,multipv:2});CACHE.set(k,JSON.parse(JSON.stringify(r)));if(CACHE.size>1500)CACHE.delete(CACHE.keys().next().value);return r;}
+const cacheDump=()=>[...CACHE.entries()].slice(-1200),cacheLoad=a=>{try{for(const [k,v] of a)CACHE.set(k,v);}catch(e){}};
 async function analyze(states,moves,eng,o){o=o||{};const depth=o.depth||12,ev=[];
  for(let i=0;i<states.length;i++){const st=E.status(states[i]);
-  ev.push(st?[{cp:st==='checkmate'?-30000:0,uci:''}]:await eng.search(E.toFEN(states[i]),{depth,multipv:2}));
+  ev.push(st?[{cp:st==='checkmate'?-30000:0,uci:''}]:await evalPos(eng,E.toFEN(states[i]),depth));
   if(o.onProgress)o.onProgress((i+1)/states.length);}
  return moves.map((m,i)=>{const s=states[i],e=ev[i],bw=win(sc(e[0])),u=E.uci(m),same=e[0].uci===u;
   const pw=same?bw:win(-sc(ev[i+1][0])),loss=same?0:Math.max(0,bw-pw),gap=e[1]?bw-win(sc(e[1])):0;
@@ -48,4 +51,4 @@ function flow(s0,m,an){const me=s0.t,P=line(s0,[E.uci(m)].concat(an.playedPV||[]
   else if(i1&&i1.cap&&i1.cap.toUpperCase()==='Q')alert='クイーンを取られる形です。';
   else if(i1&&i1.cap&&d4<=-3)alert='この流れで、駒をただ取りされる形です。';
   return{playedSteps:steps(P),bestSteps:B?steps(B):[],sumPlayed:sp,resPlayed:rp,sumBest:sb,short:(sp+' '+rp).trim(),alert,bad:P.mv[1]?{from:P.mv[1].from,to:P.mv[1].to,cap:!!(i1&&i1.cap)}:null,best:B&&B.mv[0]?{from:B.mv[0].from,to:B.mv[0].to}:null};}
-const api={analyze,uciEngine,win,flow,plyInfo};if(typeof module!=='undefined')module.exports=api;else root.QCAN=api;})(this);
+const api={analyze,uciEngine,win,flow,plyInfo,evalPos,cacheDump,cacheLoad,cacheClear:()=>CACHE.clear()};if(typeof module!=='undefined')module.exports=api;else root.QCAN=api;})(this);
