@@ -104,7 +104,7 @@ const TT={ana:'分析',chk:'棋力チェック',home:'ホーム',train:'トレ�
 const SOON={map:'テクニックを一つずつ、盤面で学べるマップを用意します。'};
 function show(id){const pid=SOON[id]?'soon':id;$$('.pnl').forEach(p=>p.hidden=p.id!=='p-'+pid);const nav=id==='game'?(g.mode==='ai'?'ai':'priv'):id==='rev'?'rec':(id==='pz'||id==='sr')?'tact':id;if(ss&&!ss.end&&id!=='pz'){clearInterval(ss.tm);ss.end=true;}
  $$('.nv').forEach(b=>b.classList.toggle('on',b.dataset.tab===nav));$('#crumb').textContent=TT[nav];if(SOON[id]){$('#sn').textContent=TT[id];$('#sd').textContent=SOON[id];}
- if(id==='rec')listUI();if(id==='tact')tactUI();if(id==='ana')adraw();if(id==='train')tlUI();if(id==='chk')chkUI();if(id==='set')$('#ckcur').textContent='現在: '+eloTxtF()+' Elo'+(S.meas?(S.man?'(手入力)':'(測定済み)'):'(未測定)')+'。測定しても、学習状況・棋譜は消えません。';if(id==='ai'){$('#elo').value=S.meas?S.elo:(tmpElo||'');$('#elo').disabled=!!S.meas;lvUI();}backUI(id);$('.side').classList.remove('open');scrollTo(0,0);}
+ if(id==='rec')listUI();if(id==='tact'){tactUI();gLoad();}setTimeout(()=>{$$('.seg').forEach(segSlide);},30);if(id==='ana')adraw();if(id==='train')tlUI();if(id==='chk')chkUI();if(id==='set')$('#ckcur').textContent='現在: '+eloTxtF()+' Elo'+(S.meas?(S.man?'(手入力)':'(測定済み)'):'(未測定)')+'。測定しても、学習状況・棋譜は消えません。';if(id==='ai'){$('#elo').value=S.meas?S.elo:(tmpElo||'');$('#elo').disabled=!!S.meas;lvUI();}backUI(id);$('.side').classList.remove('open');scrollTo(0,0);}
 $$('.nv').forEach(b=>b.onclick=()=>show(b.dataset.tab));$$('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));$('#back').onclick=()=>show('game');$('#mb').onclick=e=>{e.stopPropagation();$('.side').classList.toggle('open');};document.addEventListener('click',e=>{if(!e.target.closest('.side'))$('.side').classList.remove('open');});
 $$('.pt').forEach(b=>b.onclick=()=>{$$('.pt').forEach(x=>x.classList.toggle('on',x===b));$('#pt-local').hidden=b.dataset.pt!=='local';$('#pt-online').hidden=b.dataset.pt!=='online';onlineUI();if(b.dataset.pt==='online')reList();});
 const LV=[['Sweet','ゆったり',-70],['Easy','やさしく',-30],['Normal','いつもどおり',0],['Hard','少し挑戦',30],['Bitter','しっかり挑戦',70],['Custom','自分で決める',null]];
@@ -224,8 +224,8 @@ function pzPaint(anim){if(!tp)return;const s=tp.s,tg=tp.sel>=0?E.legal(s).filter
   $('#tbd').innerHTML=bhtml(s,tp.flip,tp.last,null,tp.sel,tg);addEB($('#tbd'),tp.flip,endMap(s,false));$('#trk').innerHTML=(tp.flip?[1,2,3,4,5,6,7,8]:[8,7,6,5,4,3,2,1]).map(x=>`<span>${x}</span>`).join('');$('#tfl').innerHTML=(tp.flip?'hgfedcba':'abcdefgh').split('').map(x=>`<span>${x}</span>`).join('');
   if(anim)animMove($('#tbd'),tp.flip,anim.m,false);}
 function pzBtns(){const dd=tp&&tp.state==='done';$('#pzh').hidden=!(tp&&tp.review&&!tp.guide&&tp.state==='play');$('#pzq').hidden=!(ctx==='quiz'&&tp&&tp.state==='play'&&!tp.guide);$('#pzn').hidden=!((ctx==='quiz'&&dd&&!tp.guide&&!tp.ok)||(ctx==='guide'&&gback==='quiz'&&dd));$('#pzx').hidden=ctx!=='quiz';
-  const d=tp&&tp.state==='done';$('#pzback').hidden=!((ctx==='guide'&&gback!=='quiz')||ctx==='daily');$('#pzg').hidden=!((ctx==='daily'&&d&&!tp.guide)||(ctx==='quiz'&&d&&!tp.guide&&!tp.ok));$('#pze').hidden=!(ctx==='sess'||ctx==='quiz');$('#pzs').hidden=!(ctx==='sess'&&tp&&tp.tries>0&&tp.state==='play');}
-function hud(){if(ctx==='quiz'&&K){$('#hud').textContent=`① クイズ ${Math.min(K.z.n+1,30)} / 20〜30  ② 実戦 0 / 3局  暫定 ${K.z.est} QC Elo`;return;}if(ctx!=='sess'||!ss){$('#hud').textContent=ctx==='daily'?'DAILY PUZZLE · '+today():(tp&&tp.review?'振り返り: 自分で解いてみましょう':'正解の手順を確認');return;}const o=ss.o;
+  const d=tp&&tp.state==='done';$('#pzback').hidden=!((ctx==='guide'&&gback!=='quiz')||ctx==='daily'||ctx==='global');$('#pzg').hidden=!((ctx==='daily'&&d&&!tp.guide)||(ctx==='global'&&d&&!tp.guide)||(ctx==='quiz'&&d&&!tp.guide&&!tp.ok));$('#pze').hidden=!(ctx==='sess'||ctx==='quiz');$('#pzs').hidden=!(ctx==='sess'&&tp&&tp.tries>0&&tp.state==='play');}
+function hud(){if(ctx==='quiz'&&K){$('#hud').textContent=`① クイズ ${Math.min(K.z.n+1,30)} / 20〜30  ② 実戦 0 / 3局  暫定 ${K.z.est} QC Elo`;return;}if(ctx!=='sess'||!ss){$('#hud').textContent=ctx==='global'?'GLOBAL PUZZLE · '+GLB.date:ctx==='daily'?'DAILY PUZZLE · '+today():(tp&&tp.review?'振り返り: 自分で解いてみましょう':'正解の手順を確認');return;}const o=ss.o;
   $('#hud').innerHTML=(o.mode==='count'?`問題 ${Math.min(ss.idx+1,o.limit)} / ${o.limit}`:o.mode==='time'?`⏱ ${Math.floor(ss.left/60)}:${String(ss.left%60).padStart(2,'0')}`:`ライフ <span class="lv2">${'♥'.repeat(Math.max(0,ss.lives))}</span>`)+` <span>✓ ${ss.ok}</span>`;}
 function pzLoad(p,mode){const guide=mode===true,f=E.fromFEN(p.fen),tok=tp={p,s:f,mi:0,flip:f.t==='w',sel:-1,last:null,state:'wait',guide,review:mode==='review',shown:0,hl:0,t0:0,hintTo:-1};$('#pzh').lastChild.textContent='ヒント';
   $('#pzt').textContent='準備しています…';$('#pzm').textContent='';$('#pzi').textContent=`難度 ${p.q} QC(Lichess問題レート ${p.r}) · 出典 ${p.id}`;pzPaint();pzBtns();hud();
@@ -240,7 +240,7 @@ function pzMove(m,na){const p=tp.p,tok=tp,ns=E.make(tp.s,m);let ok=E.uci(m)===p.
   setTimeout(()=>{if(tp!==tok)return;pzApply(E.fromUci(tp.s,p.mv[tp.mi]),true);tp.mi++;if(tp.mi>=p.mv.length)return pzDone(true);tp.state='play';if(tp.guide)pzHint();},450);}
 function pzDone(ok){tp.state='done';if(tp.review&&!tp.guide){$('#pzm').textContent='正解です!自分で解けました。';play('end');pzBtns();return;}if(tp.guide){$('#pzm').textContent='手順を確認できました。';pzBtns();play('end');return;}
   tp.ok=ok;play(ok?'end':'warn');$('#pzm').textContent=ok?(tp.tries>0?'リトライで正解です。':'正解です。'):tp.skipped?'スキップしました。':'不正解です。';
-  if(ctx==='quiz'){qRec(ok);return;}if(ctx==='sess'){sRec(ok);return;}if(ctx==='daily'){S.daily[today()]={ok,id:tp.p.id,q:tp.p.q};save();}pzBtns();}
+  if(ctx==='global'){gSubmit(ok);pzBtns();return;}if(ctx==='quiz'){qRec(ok);return;}if(ctx==='sess'){sRec(ok);return;}if(ctx==='daily'){S.daily[today()]={ok,id:tp.p.id,q:tp.p.q};save();}pzBtns();}
 attach($('#tbd'),{ok:()=>tp&&tp.state==='play',st:()=>tp.s,get sel(){return tp.sel},set sel(v){tp.sel=v},paint:()=>pzPaint(),move:(m,na)=>pzMove(m,na)});
 function dStart(){const t=today(),st=S.daily[t],p=(st&&PZ.find(x=>x.id===st.id))||QCPZ.daily(PZ,S.elo+S.dOff,t);ctx=st?'guide':'daily';gback='daily';show('pz');pzLoad(p,!!st);}
 $('#dgo').onclick=dStart;
@@ -460,7 +460,7 @@ function drawAlert(){const x=g&&g.alert;if(!x||g.view!=null){$('#mar').innerHTML
   if(x.bad)sv+=arrow(x.bad.from,x.bad.to,'#c0443a',f)+(x.bad.cap?sqmark(x.bad.to,'#c0443a',f):'');$('#mar').innerHTML=sv;}
 async function coachHint(){if(!g||!g.train)return;const fen=E.toFEN(cur()),gg=g;
   if(!g.hint||g.hint.fen!==fen){g.hint={fen,best:null,lv:0};$('#ct').textContent='ヒントを考えています…';
-    try{const r=await vRun(eng=>Promise.race([eng.search(fen,{depth:12,multipv:1}),new Promise((_,j)=>setTimeout(j,15000))])),u=r[0]&&r[0].uci,m=u&&E.fromUci(cur(),u);if(!m)throw 0;if(g!==gg||E.toFEN(cur())!==fen)return;g.hint.best={from:m.from,to:m.to};}
+    try{const r=await vRun(eng=>Promise.race([QCAN.evalPos(eng,fen,12),new Promise((_,j)=>setTimeout(j,15000))])),u=r[0]&&r[0].uci,m=u&&E.fromUci(cur(),u);if(!m)throw 0;if(g!==gg||E.toFEN(cur())!==fen)return;g.hint.best={from:m.from,to:m.to};}
     catch(e){if(g===gg){$('#ct').textContent='ヒントにはStockfishが必要です(公開したサイトで動作します)。';g.hint=null;}return;}}
   const h=g.hint;if(!h.best||h.lv>=2)return;h.lv++;setAlert(h.lv===1?{hintFrom:h.best.from}:{hint:h.best});
   $('#ct').textContent=h.lv===1?'ヒント: この駒を動かす手が、よい候補です。もう一度押すと、行き先を矢印で示します。':'ヒント: 矢印の先に動かすのが、よい候補です。';}
@@ -490,7 +490,7 @@ const unameOk=n=>/^[A-Za-z0-9_-]{3,16}$/.test(n);
 const authErr=e=>{const c=(e&&e.code)||'',m=(e&&e.message)||'';if(/[\u3040-\u30ff\u4e00-\u9fff]/.test(m))return m;
   if(/email-already-in-use|credential-already-in-use/.test(c))return 'そのユーザー名は、すでに使われています。';if(/invalid-credential|user-not-found|wrong-password|invalid-login/.test(c))return 'ユーザー名かパスワードが違います。';if(/weak-password/.test(c))return 'パスワードは、6文字以上にしてください。';
   if(/operation-not-allowed/.test(c))return 'メール/パスワードのログインが、Firebaseで有効になっていません。';if(/network|unavailable/.test(c+m))return '通信に失敗しました。接続を確認してください。';if(/too-many/.test(c))return '試行が多すぎます。しばらくしてからお試しください。';return friendlyErr(e);};
-function accUI(){const on=!!ACC;$('#ac-out').hidden=on;$('#ac-in').hidden=!on;if(on){$('#acname').textContent=ACC.name;$('#acst').textContent=ACC.last?'最終同期: '+new Date(ACC.last).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'同期しています…';if(!$('#onn').value)$('#onn').value=ACC.name;}$('.me b').textContent=on?ACC.name:'あなたのスペース';}
+function accUI(){const on=!!ACC;$('#ac-out').hidden=on;$('#ac-in').hidden=!on;if(on){$('#acid').textContent=ACC.login||ACC.name;if(document.activeElement!==$('#acnm'))$('#acnm').value=ACC.name;$('#acst').textContent=ACC.last?'最終同期: '+new Date(ACC.last).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'}):'同期しています…';if(!$('#onn').value)$('#onn').value=ACC.name;}$('.me b').textContent=on?ACC.name:'あなたのスペース';}
 const SKEYS=['elo','meas','th','ps','font','cc','snd','vol','tr','daily','dOff','aoff','tcb','tci'];
 const packRec=r=>({fen:r.fen||'',id:r.id,date:r.date,mode:r.mode,title:r.title,res:r.res,sans:r.sans.join(' '),white:r.white||'',black:r.black||'',fav:r.fav?1:0});
 const unpackRec=o=>({fen:o.fen||'',id:+o.id,date:o.date,mode:o.mode,title:o.title,res:o.res,sans:String(o.sans||'').split(' ').filter(Boolean),white:o.white,black:o.black,fav:o.fav?1:0});
@@ -507,14 +507,44 @@ async function cloudMerge(ow){const db=NETC;let changed=false;const d=await db.g
 function resetOnline(){presEnd();if(runsub){runsub();runsub=null;}room=null;rcode='';clearPtr();onlineUI();}
 async function accDo(kind){const n=$('#acn').value.trim(),p=$('#acp').value,m=$('#acm');m.textContent='';
   if(!unameOk(n))return void(m.textContent='ユーザー名は、3〜16文字の英数字・_・- で入力してください。');if(p.length<6)return void(m.textContent='パスワードは、6文字以上にしてください。');
-  try{m.textContent='通信しています…';const db=await netConn();if(kind==='reg')await db.auth.register(n,p);else{await db.auth.login(n,p);resetOnline();}
-    const u=db.auth.user();ACC={name:u.name||n,last:0};try{localStorage.setItem('qcauth','1');}catch(e){}accUI();$('#acp').value='';m.textContent=kind==='reg'?'登録しました。この端末のデータを、アカウントに保存します。':'ログインしました。データを同期しています…';
-    const ch=await cloudMerge(kind!=='reg');accUI();if(ch){m.textContent='クラウドの設定を反映するため、再読み込みします…';setTimeout(()=>location.reload(),900);}else m.textContent=kind==='reg'?'登録しました。':'ログインしました。';}
-  catch(e){m.textContent=authErr(e);}}
-$('#acl').onclick=()=>accDo('login');$('#acr').onclick=()=>accDo('reg');
+  const btns=[$('#acl'),$('#acr')];btns.forEach(b=>b.disabled=true);
+  try{m.textContent='通信しています…';const db=await netConn();let how=kind;
+    if(kind==='reg'){try{await db.auth.register(n,p);}catch(e){if(/email-already-in-use|credential-already-in-use/.test((e&&e.code)||'')){try{await db.auth.login(n,p);how='existing';resetOnline();}catch(e2){throw new Error('このユーザー名は、すでに使われています。別の名前にしてください(同じ名前で、パスワードが合っていれば、ログインできます)。');}}else throw e;}}
+    else{await db.auth.login(n,p);resetOnline();}
+    const u=db.auth.user();ACC={name:u.name||n,login:u.login,last:0};try{localStorage.setItem('qcauth','1');}catch(e){}accUI();$('#acp').value='';
+    m.textContent=how==='reg'?'登録しました。この端末のデータを、アカウントに保存します。':how==='existing'?'この名前は、すでに登録済みでした。ログインしました。':'ログインしました。データを同期しています…';
+    try{const ch=await cloudMerge(how!=='reg');accUI();if(ch){m.textContent='クラウドの設定を反映するため、再読み込みします…';setTimeout(()=>location.reload(),900);}else m.textContent=how==='reg'?'登録しました。':'ログインしました。';}
+    catch(e){m.textContent='ログインしました。ただし、データの同期に失敗しました。「いま同期する」で、もう一度お試しください。';}}
+  catch(e){m.textContent=authErr(e);}finally{btns.forEach(b=>b.disabled=false);}}
+$('#acl').onclick=()=>accDo('login');$('.me').setAttribute('role','button');$('.me').tabIndex=0;$('.me').title='アカウント設定を開く';
+const openAcc=()=>{accUI();$('#acm').textContent='';$('#acd').showModal();};$('.me').onclick=openAcc;$('.me').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAcc();}};
+$('#acnb').onclick=async()=>{const v=$('#acnm').value.trim();if(!v||v.length>16)return void($('#acm').textContent='表示名は、1〜16文字で入力してください。');try{await NETC.auth.setName(v);ACC.name=v;accUI();syncSoon();$('#acm').textContent='表示名を変更しました。';}catch(e){$('#acm').textContent=authErr(e);}};
+$('#acdd').onclick=()=>ask('クラウドに保存したデータ(設定・記録など)を、すべて削除しますか?(この端末のデータと、アカウント自体は、残ります)',async()=>{try{await NETC.remove('users/'+NETC.uid+'/d');$('#acm').textContent='クラウドのデータを削除しました。';}catch(e){$('#acm').textContent=authErr(e);}});
+$('#acda').onclick=()=>{const pw=$('#acdp').value;if(pw.length<6)return void($('#acm').textContent='アカウントを削除するには、パスワードを入力してください。');ask('アカウントを削除します。クラウドのデータも、すべて消えます(この端末のデータは残ります)。元に戻せません。よろしいですか?',async()=>{try{const db=NETC,uid=db.uid;await db.auth.remove(pw);try{await db.remove('users/'+uid);}catch(e){}try{localStorage.removeItem('qcauth');}catch(e){}ACC=null;resetOnline();$('#acdp').value='';accUI();$('#acm').textContent='アカウントを削除しました。';}catch(e){$('#acm').textContent=authErr(e);}});};
+$('#acr').onclick=()=>accDo('reg');
 $('#acs').onclick=async()=>{if(!ACC)return;$('#acm').textContent='同期しています…';try{await cloudMerge();$('#acm').textContent='同期しました。';}catch(e){$('#acm').textContent=authErr(e);}accUI();};
 $('#aco').onclick=()=>ask('ログアウトしますか?(この端末のデータは、残ります)',async()=>{try{await NETC.auth.logout();}catch(e){}try{localStorage.removeItem('qcauth');}catch(e){}ACC=null;resetOnline();accUI();$('#acm').textContent='ログアウトしました。';});
-(async()=>{if(!localStorage.getItem('qcauth'))return;try{const db=await netConn(),u=db.auth.user();if(u&&!u.anon){ACC={name:u.name||'',last:0};accUI();cloudMerge().then(()=>accUI()).catch(()=>{});}else localStorage.removeItem('qcauth');}catch(e){}})();
+(async()=>{if(!localStorage.getItem('qcauth'))return;try{const db=await netConn(),u=db.auth.user();if(u&&!u.anon){ACC={name:u.name||'',login:u.login,last:0};accUI();cloudMerge().then(()=>accUI()).catch(()=>{});}else localStorage.removeItem('qcauth');}catch(e){}})();
+/* global puzzle (same puzzle for everyone each day, ranked by time) */
+const gdate=()=>new Date(Date.now()+9*3600e3).toISOString().slice(0,10),hashS=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619);}return h>>>0;};
+let GLB={date:'',pid:'',mine:null,scores:{}};
+async function gLoad(){const info=$('#ginfo');try{if(!window.QC_FIREBASE||(!window.QC_FIREBASE.databaseURL&&!/[?&]mock=1/.test(location.search)))throw new Error('オンライン機能の設定が、まだ入っていません。');if(!PZ)throw new Error('問題データを読み込めません。');
+  const db=await netConn(),d=gdate();let pid=await db.get('global/'+d+'/pid');if(!pid){const pick=PZ[hashS(d)%PZ.length].id;await db.tx('global/'+d+'/pid',cur=>cur===null?pick:undefined);pid=await db.get('global/'+d+'/pid');}
+  const sc=(await db.get('global/'+d+'/scores'))||{};GLB={date:d,pid,mine:sc[db.uid]||null,scores:sc};gUI();}
+  catch(e){info.textContent=friendlyErr(e);$('#ggo').disabled=true;$('#grk').innerHTML='';}}
+function gUI(){const p=PZ&&PZ.find(x=>x.id===GLB.pid),sc=Object.entries(GLB.scores).map(([u,x])=>({u,...x})),ok=sc.filter(x=>x.ok).sort((x,y)=>x.ms-y.ms||x.t-y.t),me=NETC?NETC.uid:'';
+  $('#ginfo').textContent=`${GLB.date} · 全員同じ問題です(難度はランダム)。挑戦は1日1回。`+(p?` 今日の難度: ${p.q} QC`:'')+(GLB.mine?(GLB.mine.ok?' · あなたは正解しました。':' · あなたは不正解でした。'):'');
+  $('#ggo').disabled=!p;$('#ggo').lastChild.textContent=GLB.mine?'もう一度見る(手順の確認)':'挑戦する';
+  const rows=ok.slice(0,10).map((x,i)=>`<tr${x.u===me?' style="font-weight:600"':''}><td>${i+1}</td><td>${esc(x.name)}${x.u===me?'(あなた)':''}<small style="color:var(--mu)"> Elo ${esc(x.elo||'?')}</small></td><td style="text-align:right">${(x.ms/1000).toFixed(1)}秒</td></tr>`).join(''),mr=ok.findIndex(x=>x.u===me);
+  $('#grk').innerHTML=`<p class="sub" style="margin:10px 0 4px">挑戦 ${sc.length}人 · 正解 ${ok.length}人</p>`+(ok.length?`<table class="sm"><tr><th>順位</th><th>名前</th><th style="text-align:right">タイム</th></tr>${rows}</table>`:'<p class="sub">まだ、正解した人がいません。</p>')+(mr>=10?`<p class="sub">あなたの順位: ${mr+1}位(${(ok[mr].ms/1000).toFixed(1)}秒)</p>`:'')+(GLB.mine&&!GLB.mine.ok?'<p class="sub">あなたは、不正解でした(ランキングには載りません)。</p>':'');}
+async function gSubmit(ok){const db=NETC,ms=Math.max(0,Date.now()-tp.t0),d=GLB.date;try{await db.tx('global/'+d+'/scores/'+db.uid,cur=>cur===null?{ok:!!ok,ms,name:((ACC&&ACC.name)||'ゲスト').slice(0,24),elo:eloTxtF(),t:db.now()}:undefined);}catch(e){}$('#pzm').textContent+=' 結果を送信しました。';await gLoad().catch(()=>{});}
+function gStart(){const p=PZ&&PZ.find(x=>x.id===GLB.pid);if(!p)return;if(GLB.mine){ctx='guide';gback='daily';show('pz');pzLoad(p,true);}else{ctx='global';show('pz');pzLoad(p,false);}}
+$('#ggo').onclick=gStart;$('#grf').onclick=()=>gLoad();
+/* sliding segmented tabs */
+function segSlide(s){const b=s.querySelector('button.on');if(!b||!s.offsetWidth)return;s.style.setProperty('--x',b.offsetLeft+'px');s.style.setProperty('--w',b.offsetWidth+'px');}
+const segObs=new MutationObserver(ms=>{const set=new Set();ms.forEach(m=>{const s=m.target.closest&&m.target.closest('.seg');if(s)set.add(s);});set.forEach(segSlide);});
+$$('.seg').forEach(s=>segObs.observe(s,{subtree:true,attributes:true,attributeFilter:['class']}));
+const segAll=()=>$$('.seg').forEach(segSlide);addEventListener('resize',segAll);
 /* shared helpers, eval-cache persistence, analysis board */
 const mvRow=(t,i,off)=>{const j=i+off;return j%2?t:`<i>${(j-j%2)/2+1}.</i>${t}`;};
 function endMap(s,drawn){const m={};if(E.status(s)==='checkmate'){const k=s.b.indexOf(s.t==='w'?'K':'k');if(k>=0)m[k]={t:'#',c:'#6b4fa0'};}else if(drawn){[s.b.indexOf('K'),s.b.indexOf('k')].forEach(k=>{if(k>=0)m[k]={t:'½',c:'#8a8a7e'};});}return m;}
